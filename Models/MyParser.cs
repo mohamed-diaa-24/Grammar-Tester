@@ -657,10 +657,10 @@ namespace com.calitha.goldparser
 
         private void ParseErrorEvent(LALRParser parser, ParseErrorEventArgs args)
         {
-            string message = "Parse error caused by token: '" + args.UnexpectedToken.ToString() + "'" + "in line : " + args.UnexpectedToken.Location.LineNr;
-            _errors.Add(message);
-            string m2 = "Expected Token : " + args.ExpectedTokens.ToString();
-            _errors.Add(m2);
+            string message1 = "Parse error caused by token: '" + args.UnexpectedToken.ToString() + "'" + "in line : " + args.UnexpectedToken.Location.LineNr;
+            _errors.Add(message1);
+            string message2 = "Expected Token : " + args.ExpectedTokens.ToString();
+            _errors.Add(message2);
 
         }
         private void TokenReadEvent(LALRParser parser, TokenReadEventArgs args)

@@ -3,18 +3,137 @@
         xmlns:vm="using:GrammarTester.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
         x:Class="GrammarTester.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="GrammarTester">
+        Title="Grammar Tester - GrammarTester"
+        MinWidth="900" MinHeight="500"
+        Width="1200" Height="700">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+    <DockPanel Margin="16">
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <!-- Header -->
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Grammar Tester"
+                   FontSize="22" FontWeight="Bold"
+                   Margin="0,0,0,12"/>
 
+        <!-- Buttons -->
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,12,0,0" Spacing="8">
+            <Button Content="Clear"
+                    Command="{Binding ClearCommand}"
+                    Width="90"/>
+        </StackPanel>
+
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom"
+                Background="{Binding StatusBackground}"
+                CornerRadius="4"
+                Padding="10,6"
+                Margin="0,8,0,0">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{Binding StatusForeground}"
+                       FontWeight="SemiBold"/>
+        </Border>
+
+        <!-- 3 columns: Input | Parse Output | Tokens -->
+        <Grid ColumnDefinitions="*,8,*,8,300">
+
+            <!-- Column 0: Code Input -->
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Input Code"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+                <TextBox Text="{Binding InputCode}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         FontFamily="Consolas, Courier New, monospace"
+                         FontSize="13"
+                         Watermark="Enter your code here..."
+                         VerticalContentAlignment="Top"
+                         Padding="8"/>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="Transparent"/>
+
+            <!-- Column 2: Parse Output -->
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Parse Output"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+                <TextBox Text="{Binding ParseOutput}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         FontFamily="Consolas, Courier New, monospace"
+                         FontSize="13"
+                         IsReadOnly="True"
+                         VerticalContentAlignment="Top"
+                         Padding="8"
+                         Background="#1E1E1E"
+                         Foreground="#D4D4D4"/>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="3" ResizeDirection="Columns" Background="Transparent"/>
+
+            <!-- Column 4: Tokens Table -->
+            <DockPanel Grid.Column="4">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Tokens"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <!-- Table Header -->
+                <Grid DockPanel.Dock="Top"
+                      ColumnDefinitions="*,*"
+                      Background="#0078D4"
+                      Margin="0,0,0,1">
+                    <TextBlock Grid.Column="0"
+                               Text="Lexeme"
+                               Foreground="White"
+                               FontWeight="SemiBold"
+                               FontSize="12"
+                               Padding="6,4"/>
+                    <TextBlock Grid.Column="1"
+                               Text="Token"
+                               Foreground="White"
+                               FontWeight="SemiBold"
+                               FontSize="12"
+                               Padding="6,4"/>
+                </Grid>
+
+                <!-- Rows -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding TokenList}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TokenEntry">
+                                <Grid ColumnDefinitions="*,*"
+                                      >
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Lexeme}"
+                                               FontFamily="Consolas, Courier New, monospace"
+                                               FontSize="12"
+                                               Padding="6,3"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Token}"
+                                               FontSize="12"
+                                               Foreground="#0078D4"
+                                               Padding="6,3"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+            </DockPanel>
+
+        </Grid>
+    </DockPanel>
 </Window>
