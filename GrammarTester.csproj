@@ -13,6 +13,22 @@
   </ItemGroup>
 
   <ItemGroup>
+      <Folder Include="Models\" />
+      <AvaloniaResource Include="Assets\**" />
+        <Content Include="Assets\MyGrammer.cgt" CopyToOutputDirectory="Always" />
+
+    </ItemGroup>
+    
+   <ItemGroup>
+    <Reference Include="MyLibrary">
+      <HintPath>libs/CalithaLib.dll</HintPath>
+    </Reference>
+    <Reference Include="MyLibrary">
+      <HintPath>libs/GoldParserEngine.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.0.2" />
     <PackageReference Include="Avalonia.Desktop" Version="12.0.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.2" />
